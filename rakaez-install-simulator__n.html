@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>الركائز | حاسبة تسعير وأرباح التركيب والفك</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--tx:#1b2433;--mut:#6a7588;--bd:#e2e7ee;--pri:#1f5fbf;--g:#16a34a;--y:#d98a06;--r:#dc2626;--gb:#e3f6ea;--yb:#fdf1d8;--rb:#fde4e4}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141c;--card:#18202c;--tx:#e8edf5;--mut:#98a3b6;--bd:#283244;--pri:#5b9bff;--g:#3ecf74;--y:#f0b53c;--r:#ff6b6b;--gb:#12301f;--yb:#33280d;--rb:#3a1717}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tahoma,'Segoe UI',Arial,sans-serif;line-height:1.6}
+.wrap{max-width:1100px;margin:auto;padding:14px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.brand svg{width:58px;height:58px;border-radius:14px;flex:none}
+.bn{font-size:1.5rem;font-weight:800;color:var(--pri);line-height:1.1}.bs{font-size:.8rem;color:var(--mut)}
+h1{font-size:1.25rem;margin:6px 0 2px}.sub{color:var(--mut);font-size:.85rem;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:1fr 1.1fr;gap:14px}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h2{font-size:1rem;margin:0 0 6px}
+label{display:block;font-size:.83rem;color:var(--mut);margin:10px 0 4px}
+input[type=text],input[type=number]{width:100%;padding:9px 10px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);font:inherit}
+.row{display:flex;gap:8px;align-items:center}.row input[type=range]{flex:1}.row input[type=number]{width:100px}
+.seg{display:flex;border:1px solid var(--bd);border-radius:9px;overflow:hidden}
+.seg button{flex:1;padding:8px;border:0;background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}.seg button.on{background:var(--pri);color:#fff}
+.tog{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;font-size:.88rem}
+.tog input{width:22px;height:22px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kpi{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.kpi small{color:var(--mut);font-size:.76rem}.kpi b{display:block;font-size:1.15rem;word-break:break-word}
+.badge{display:inline-block;padding:6px 14px;border-radius:20px;font-weight:700;margin-bottom:10px}
+.b-g{background:var(--gb);color:var(--g)}.b-y{background:var(--yb);color:var(--y)}.b-r{background:var(--rb);color:var(--r)}
+.an p{margin:5px 0;font-size:.9rem}.pos{color:var(--g)}.neg{color:var(--r)}
+.l{display:flex;justify-content:space-between;font-size:.8rem;margin-top:9px}
+.track{height:15px;background:var(--bg);border-radius:8px;overflow:hidden;border:1px solid var(--bd)}.fill{height:100%}
+.btn{width:100%;padding:12px;border:0;border-radius:11px;background:var(--pri);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:8px}
+.msg{text-align:center;font-size:.85rem;color:var(--g);min-height:1.4em}
+.foot{text-align:center;color:var(--mut);font-size:.85rem;padding:6px 0 16px}.foot a{color:var(--pri);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#1f3a5f"/><g stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M20 12v40M44 12v40"/></g><g stroke="#f59e0b" stroke-width="3" stroke-linecap="round"><path d="M20 20h24M20 32h24M20 44h24"/><path d="M20 20l24 12M20 32l24 12" stroke-width="2"/></g><path d="M12 54h40" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg><div><div class="bn">الركائز</div><div class="bs">إدارة م/ هاني السيد — تركيب وفك السقالات</div></div></div>
+<h1>حاسبة تسعير وأرباح التركيب والفك</h1>
+<p class="sub">أدخل أرقام العمل قبل تقديم العرض: تعرف تكلفتك الحقيقية، وأقل سعر، وربحك. كل الأرقام بالريال وتتحدث لحظياً.</p>
+<div class="grid">
+<div>
+<div class="card"><h2>العقد والتسعير</h2><div id="f_proj"></div>
+<label>وحدة القياس</label><div class="seg"><button id="u1" class="on" type="button">طن</button><button id="u2" type="button">م²</button><button id="u3" type="button">م³</button></div></div>
+<div class="card"><h2>الفريق والإنتاجية</h2><div id="f_crew"></div></div>
+<div class="card"><h2>تكاليف أخرى وتمويل</h2><div id="f_cost"></div></div>
+<div class="card"><h2>⚠️ مخاطر الموقع</h2>
+<label>أيام انتظار الفريق بسبب عدم جاهزية الموقع / تأخر العميل</label>
+<div class="row"><input type="range" id="wait_r" min="0" max="30" value="3"><input type="number" id="wait" value="3" min="0" max="30"></div>
+<div class="tog"><span>هل العقد يعوّضك عن أيام الانتظار (أجر انتظار يومي)؟</span><input type="checkbox" id="pen"></div>
+<div id="f_risk"></div></div>
+</div>
+<div>
+<div class="card"><span class="badge" id="badge"></span><div class="kpis" id="kpis"></div></div>
+<div class="card an"><h2>تحليل الصفقة</h2><div id="an"></div></div>
+<div class="card an"><h2>الضريبة والتمويل والتحصيل</h2><div id="sh"></div></div>
+<div class="card"><h2>الإيراد مقابل التكاليف</h2><div id="bars"></div></div>
+<div class="card"><button class="btn" id="c1" type="button">📋 نسخ ملخص الصفقة (داخلي)</button><button class="btn" id="c2" type="button" style="background:var(--g)">🧾 نسخ عرض السعر للعميل</button><div class="msg" id="msg"></div><textarea id="ta" style="position:absolute;left:-9999px" aria-hidden="true"></textarea></div>
+</div>
+</div>
+<div class="foot">الركائز — إدارة م/ هاني السيد | 📞 <a href="tel:0532019924" dir="ltr">0532019924</a><br>الأرقام الافتراضية تجريبية، أدخل تكاليف شركتك الحقيقية.</div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)},unit='طن',S={};
+var fmt=function(n){return Math.round(n).toLocaleString('en-US')};
+var FL={f_proj:[['name','اسم المشروع / العميل','مصنع الخليج - الدمام',1],['qty','الكمية','200'],['pI','سعر التركيب لكل وحدة (ريال)','270'],['pD','سعر الفك لكل وحدة (ريال)','130'],['trRev','إيراد نقل/ونش مفصول في العقد (إن وجد)','0']],
+f_crew:[['wk','عدد العمال','8'],['wage','يومية العامل (ريال)','100'],['alw','سكن وإعاشة ومواصلات لكل عامل/يوم','40'],['fm','يومية المشرف / الفورمان','200'],['prI','إنتاجية الفريق في التركيب (وحدة/يوم)','10'],['prD','إنتاجية الفريق في الفك (وحدة/يوم)','20']],
+f_cost:[['tr','نقل ونقل معدات وونش (ذهاب وإياب)','6000'],['tools','أدوات ومستهلكات وسلامة','2000'],['cont','احتياطي حوادث وإعادة عمل (% من التكاليف المباشرة)','5'],['fx','تكاليف الشركة الثابتة الشهرية (مكتب، رواتب، سيارات)','30000'],['conc','عدد المشاريع المتزامنة التي تتحمل الثابتة','3'],['col','مدة تحصيل الدفعة (يوم)','60'],['fr','تكلفة التمويل السنوية (%)','10'],['adv','دفعة مقدمة من العميل (%)','20'],['ret','نسبة المحتجز (ضمان) %','5']],
+f_risk:[['stb','أجر الانتظار اليومي المتفق عليه (ريال)','1000'],['tm','هامش الربح المستهدف (%)','20'],['vat','ضريبة القيمة المضافة (%)','15']]};
+Object.keys(FL).forEach(function(k){$(k).innerHTML=FL[k].map(function(f){return '<label>'+f[1]+'</label><input '+(f[3]?'type="text"':'type="number" min="0" step="any"')+' id="'+f[0]+'" value="'+f[2]+'">'}).join('')});
+var num=function(i){var v=parseFloat($(i).value);return isFinite(v)&&v>0?v:0};
+$('wait_r').oninput=function(){$('wait').value=this.value;calc()};
+$('wait').oninput=function(){var v=Math.min(30,num('wait'));$('wait_r').value=v;calc()};
+function su(u){unit=u;$('u1').className=u==='طن'?'on':'';$('u2').className=u==='م²'?'on':'';$('u3').className=u==='م³'?'on':'';calc()}
+$('u1').onclick=function(){su('طن')};$('u2').onclick=function(){su('م²')};$('u3').onclick=function(){su('م³')};
+document.querySelectorAll('input').forEach(function(e){e.addEventListener('input',calc);e.addEventListener('change',calc)});
+function calc(){
+var q=num('qty'),pI=num('pI'),pD=num('pD'),pen=$('pen').checked,w=Math.min(30,num('wait'));
+var dI=num('prI')>0?Math.ceil(q/num('prI')):0,dD=num('prD')>0?Math.ceil(q/num('prD')):0,days=dI+dD+w;
+var perDay=num('wk')*(num('wage')+num('alw'))+num('fm'),labor=perDay*days;
+var direct=labor+num('tr')+num('tools'),cont=direct*num('cont')/100,fixed=num('fx')/30*days/Math.max(1,num('conc'));
+var base=q*(pI+pD)+num('trRev'),sb=pen?w*num('stb'):0,rev=base+sb;
+var fin=rev*num('fr')/100*num('col')/365,cost=direct+cont+fixed+fin,net=rev-cost,m=rev>0?net/rev*100:0;
+var tm=Math.min(num('tm'),90);
+var pBE=q>0?(cost-num('trRev')-sb)/q:0,pT=q>0?(cost/(1-tm/100)-num('trRev')-sb)/q:0;
+var vat=rev*num('vat')/100,adv=num('adv')/100*(rev+vat),ret=num('ret')/100*rev,fund=Math.max(0,direct+cont-adv),idle=pen?0:w*perDay;
+var cls=m>=20?'g':m>=10?'y':'r',bt={g:'🟢 صفقة ممتازة — نفّذها',y:'🟡 مقبولة — حسّن السعر أو الشروط',r:'🔴 خطرة أو خاسرة — لا توقّع بهذه الشروط'}[cls];
+S={q:q,pI:pI,pD:pD,dI:dI,dD:dD,w:w,days:days,rev:rev,cost:cost,net:net,m:m,pBE:pBE,pT:pT,tm:tm,vat:vat,adv:adv,ret:ret,pen:pen,stb:num('stb'),base:base,bt:bt,cls:cls,u:unit,fund:fund,perDay:perDay,trRev:num('trRev')};
+$('badge').className='badge b-'+cls;$('badge').textContent=bt;
+var K=[['صافي الربح',fmt(net)+' ر.س',net<0?'neg':'pos'],['هامش الربح',m.toFixed(1)+'%',''],['أقل سعر للتعادل (تركيب+فك/'+unit+')',Math.max(pBE,0).toFixed(1)+' ر.س',''],['ربح اليوم الواحد للفريق',(days?fmt(net/days):0)+' ر.س',net<0?'neg':'']];
+$('kpis').innerHTML=K.map(function(k){return '<div class="kpi"><small>'+k[0]+'</small><b class="'+k[2]+'">'+k[1]+'</b></div>'}).join('');
+var a='<p>مدة التنفيذ: تركيب <b>'+dI+'</b> يوم + فك <b>'+dD+'</b> يوم + انتظار <b>'+w+'</b> = <b>'+days+'</b> يوم عمل.</p>';
+a+='<p>تكلفة الفريق اليومية: <b>'+fmt(perDay)+'</b> ر.س (حتى وهو منتظر).</p>';
+a+='<p>سعرك الحالي (تركيب+فك): <b>'+(pI+pD)+'</b> للـ'+unit+' | السعر لهامش '+tm+'%: <b>'+Math.max(pT,0).toFixed(1)+'</b> ر.س.</p>';
+if(w>0&&!pen)a+='<p class="neg">⚠️ انتظار '+w+' يوم بدون تعويض كلّفك <b>'+fmt(idle)+'</b> ر.س. اطلب بند أجر انتظار يومي.</p>';
+if(pen&&w>0)a+='<p class="pos">✅ أجر الانتظار يعوّضك '+fmt(sb)+' ر.س من تكلفة '+fmt(w*perDay)+'.</p>';
+if(net<0)a+='<p class="neg">الصفقة بهذا السعر خاسرة. ارفع السعر أو زد الإنتاجية أو قلّل العمالة.</p>';
+$('an').innerHTML=a;
+$('sh').innerHTML='<p>ضريبة القيمة المضافة المحصّلة: '+fmt(vat)+' ر.س (تُورَّد للهيئة، ليست ربحاً)</p><p>إجمالي الفاتورة شامل الضريبة: <b>'+fmt(rev+vat)+'</b> ر.س</p><p>الدفعة المقدمة: '+fmt(adv)+' | المحتجز: '+fmt(ret)+' ر.س</p><p>تمويل مطلوب قبل التحصيل: <b>'+fmt(fund)+'</b> ر.س | تكلفة التمويل: '+fmt(fin)+'</p>';
+var B=[['إجمالي الإيراد',rev,'var(--g)'],['العمالة',labor,'var(--r)'],['النقل والأدوات',num('tr')+num('tools'),'var(--y)'],['احتياطي + ثابتة + تمويل',cont+fixed+fin,'#8b5cf6']],mx=Math.max(rev,labor,1);
+$('bars').innerHTML=B.map(function(b){return '<div class="l"><span>'+b[0]+'</span><b>'+fmt(b[1])+'</b></div><div class="track"><div class="fill" style="width:'+Math.min(100,b[1]/mx*100)+'%;background:'+b[2]+'"></div></div>'}).join('')}
+function cp(t){var ok=function(){$('msg').textContent='✔ تم النسخ';setTimeout(function(){$('msg').textContent=''},2500)},fb=function(){var x=$('ta');x.value=t;x.select();try{document.execCommand('copy');ok()}catch(e){$('msg').textContent='تعذر النسخ'}};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fb);else fb()}
+var SIG='\nالركائز | إدارة م/ هاني السيد\n📞 0532019924';
+$('c1').onclick=function(){var s=S,n=$('name').value||'-';cp('📄 ملخص صفقة تركيب وفك\nالمشروع: '+n+'\nالكمية: '+fmt(s.q)+' '+s.u+' | المدة: '+s.days+' يوم (انتظار '+s.w+')\nالإيراد (بدون ضريبة): '+fmt(s.rev)+' ر.س\nالتكاليف: '+fmt(s.cost)+' ر.س\nصافي الربح: '+fmt(s.net)+' ر.س ('+s.m.toFixed(1)+'%)\nأقل سعر للتعادل: '+Math.max(s.pBE,0).toFixed(1)+' | السعر لهامش '+s.tm+'%: '+Math.max(s.pT,0).toFixed(1)+' ر.س/'+s.u+'\nالقرار: '+s.bt+(s.pen?'':'\nتوصية: إضافة بند أجر انتظار يومي')+SIG)};
+$('c2').onclick=function(){var s=S,n=$('name').value||'-';cp('🧾 عرض سعر — تركيب وفك سقالات\nالمشروع: '+n+'\nالكمية التقديرية: '+fmt(s.q)+' '+s.u+'\n• التركيب: '+s.pI+' ر.س لكل '+s.u+'\n• الفك: '+s.pD+' ر.س لكل '+s.u+'\n'+(s.trRev?'• النقل والونش: '+fmt(s.trRev)+' ر.س\n':'')+'• الإجمالي: '+fmt(s.base)+' ر.س (غير شامل الضريبة)\n• ضريبة القيمة المضافة: '+fmt(s.base*num('vat')/100)+' ر.س\n\nالشروط:\n- السقالات والمواقع جاهزة وآمنة عند وصول الفريق، وأي انتظار يُحتسب '+fmt(s.stb)+' ر.س لكل يوم\n- دفعة مقدمة '+num('adv')+'% عند التوقيع\n- محتجز ضمان '+num('ret')+'%\n- الكميات النهائية حسب القياس الفعلي\n- العرض ساري 15 يوماً'+SIG)};
+calc();
+</script>
+</body>
+</html>
