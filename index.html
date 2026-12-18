@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
+ 
 <meta charset="utf-8">
 <title>الركائز | حاسبة تسعير وأرباح التركيب والفك</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -45,6 +46,10 @@ input[type=text],input[type=number]{width:100%;padding:9px 10px;border:1px solid
    html {overflow-x:hidden;width:100%;}
     body { width: 100%; max-width: 100vw; overflow-x: hidden; }
 </style>
+<link rel="manifest" href="manifest.json">
+
+
+  
 </head>
 <body>
 <div class="wrap">
@@ -118,5 +123,13 @@ $('c1').onclick=function(){var s=S,n=$('name').value||'-';cp('📄 ملخص صف
 $('c2').onclick=function(){var s=S,n=$('name').value||'-';cp('🧾 عرض سعر — تركيب وفك سقالات\nالمشروع: '+n+'\nالكمية التقديرية: '+fmt(s.q)+' '+s.u+'\n• التركيب: '+s.pI+' ر.س لكل '+s.u+'\n• الفك: '+s.pD+' ر.س لكل '+s.u+'\n'+(s.trRev?'• النقل والونش: '+fmt(s.trRev)+' ر.س\n':'')+'• الإجمالي: '+fmt(s.base)+' ر.س (غير شامل الضريبة)\n• ضريبة القيمة المضافة: '+fmt(s.base*num('vat')/100)+' ر.س\n\nالشروط:\n- السقالات والمواقع جاهزة وآمنة عند وصول الفريق، وأي انتظار يُحتسب '+fmt(s.stb)+' ر.س لكل يوم\n- دفعة مقدمة '+num('adv')+'% عند التوقيع\n- محتجز ضمان '+num('ret')+'%\n- الكميات النهائية حسب القياس الفعلي\n- العرض ساري 15 يوماً'+SIG)};
 calc();
 </script>
+
+  <script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+  </script>
+
 </body>
 </html>
+
