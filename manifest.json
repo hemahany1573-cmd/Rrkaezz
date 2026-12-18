@@ -1,6 +1,13 @@
 {
-  "short_name": "Rrkaezz",
-  "name": "Rrkaezz",
+  "name": "الركائز لفك وتركيب السقالات",
+  "short_name": "الركائز",
+  "description": "الركائز لفك وتركيب السقالات - م/ هاني السيد",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#13294B",
+  "dir": "rtl",
+  "lang": "ar",
   "icons": [
     {
       "src": "icon-192.png",
@@ -12,17 +19,7 @@
       "src": "icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
-  ],
-  "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#ffffff",
-  "background_color": "#ffffff"
+  ]
 }
